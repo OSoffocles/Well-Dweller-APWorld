@@ -393,7 +393,8 @@ class WellDwellerWorld(World):
             "death_link_amnesty": int(o.death_link_amnesty), "death_wish": int(o.death_wish),
             # every option, so the client can rebuild the logic for the in-game map tracker
             "options": {name: (sorted(v) if isinstance(v, (set, frozenset)) else v)
-                        for name in o.__dataclass_fields__ for v in [getattr(o, name).value]},
+                        for name in o.__dataclass_fields__ for v in [getattr(o, name).value]
+                        if name != 'plando_items'},
             # save key -> location id, for the client
             "location_keys": {d.key: LOCATION_NAME_TO_ID[n] for n, d in ALL_LOCATIONS.items() if d.key},
         }
